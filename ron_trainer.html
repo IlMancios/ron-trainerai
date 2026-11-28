@@ -1317,6 +1317,42 @@
 .amrap-clip:hover { background:rgba(255,107,0,.18); }
 @media (max-width: 600px) { .amrap-clip { width:46px; font-size:22px; } }
 
+/* NUTRIZIONE: card in Home + report mensile a schermo intero (dal repo privato MEDIA_REPO/nutrizione) */
+.nutri-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:20px; }
+.nutri-head { display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap; cursor:pointer; }
+.nutri-title { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--orange); }
+.nutri-periodo { font-size:12px; color:var(--text3); }
+.nutri-freccia { margin-left:auto; color:var(--text3); font-size:16px; }
+.nutri-headline { font-size:14px; color:var(--text2); margin:8px 0 10px; line-height:1.45; }
+.nutri-macro { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.nutri-macro span { font-size:12px; padding:3px 9px; border-radius:20px; background:var(--bg3); border:1px solid var(--border); color:var(--text2); }
+.nutri-macro span b { color:var(--text); }
+.nutri-macro span.ok { border-color:rgba(76,175,80,.55); }
+.nutri-macro span.ko { border-color:rgba(255,107,107,.6); }
+.nutri-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.nutri-gr { --g:#888; border-left:3px solid var(--g); background:color-mix(in srgb, var(--g) 11%, var(--bg2)); border-radius:8px; padding:8px 12px 4px; }
+.nutri-gr.meno { --g:#ff6b6b; }
+.nutri-gr.piu, .nutri-gr.tieni { --g:#4CAF50; }
+.nutri-gr.fai { --g:#4da3ff; }
+.nutri-gr h4 { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; margin:2px 0 4px; color:var(--text); }
+.nutri-gr h4 i { font-style:normal; width:24px; height:24px; border-radius:50%; background:var(--g); color:#fff; display:inline-grid; place-items:center; font:700 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; flex-shrink:0; }
+.nutri-gr ul { list-style:none; margin:0; padding:0; }
+.nutri-gr li { font-size:14px; padding:6px 0; border-top:1px solid rgba(255,255,255,.07); line-height:1.35; }
+.nutri-gr li:first-child { border-top:0; }
+.nutri-gr li span { color:var(--text2); }
+.nutri-gr li .es { display:block; font-size:12.5px; color:var(--text3); margin-top:2px; }
+.nutri-btn { margin-top:12px; width:100%; color:#0a0a0a; font-weight:800; }
+@media (max-width: 600px) { .nutri-grid { grid-template-columns:1fr; } }
+.nutri-overlay { position:fixed; inset:0; z-index:3000; background:#0d0d0d; display:none; flex-direction:column; }
+.nutri-overlay.show { display:flex; }
+.nutri-bar { display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--border); background:var(--bg2); }
+.nutri-bar .t { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--orange); text-transform:uppercase; letter-spacing:.5px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nutri-bar select { max-width:52%; font-size:13px; padding:6px 8px; }
+.nutri-bar button { width:42px; height:38px; flex-shrink:0; border-radius:8px; background:var(--bg3); border:1px solid var(--border); color:var(--text); font-size:18px; cursor:pointer; }
+.nutri-frame-wrap { position:relative; flex:1; }
+.nutri-frame-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#0d0d0d; }
+.nutri-loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--text2); font-size:14px; padding:20px; line-height:1.5; }
+
 .clip-overlay { position:fixed; inset:0; z-index:3000; background:rgba(0,0,0,.94); display:none;
   align-items:center; justify-content:center; padding:16px; }
 .clip-overlay.show { display:flex; }
@@ -1424,6 +1460,8 @@
       </div>
       <!-- Streak + reminder -->
       <div id="overview-insights" style="margin-bottom:20px"></div>
+      <!-- Nutrizione: to-do del report mensile (si riempie da caricaNutrizione) -->
+      <div id="nutri-card"></div>
       <div class="section-title">Ultimi allenamenti</div>
       <div id="ultimi-allenamenti"></div>
     </div>
@@ -1830,6 +1868,18 @@
 <div class="toast" id="toast"></div>
 
 <!-- Player clip motivazionale (si apre dal tasto 🎬 accanto alla fiamma AMRAP) -->
+<div class="nutri-overlay" id="nutri-overlay">
+  <div class="nutri-bar">
+    <div class="t">🥗 Report nutrizione</div>
+    <select id="nutri-sel" onchange="apriReportNutri(this.value)" aria-label="Scegli il report"></select>
+    <button type="button" onclick="chiudiReportNutri()" title="Chiudi (Esc)" aria-label="Chiudi">✕</button>
+  </div>
+  <div class="nutri-frame-wrap">
+    <iframe id="nutri-frame" title="Report nutrizione" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <div class="nutri-loading" id="nutri-loading">Carico il report…</div>
+  </div>
+</div>
+
 <div class="clip-overlay" id="clip-overlay" onclick="if (event.target === this) chiudiClip()">
   <button type="button" class="clip-close" onclick="chiudiClip()" title="Chiudi (Esc)" aria-label="Chiudi">✕</button>
   <div class="clip-box">
@@ -2629,6 +2679,7 @@ function inizializzaOverview() {
 
   document.getElementById('overview-loading').style.display = 'none';
   document.getElementById('overview-content').style.display = 'block';
+  caricaNutrizione();
 }
 
 function renderGraficoEsercizi(catFiltro) {
@@ -8361,6 +8412,116 @@ function inizializzaEffetti() {
   v.addEventListener('ended', chiudiClip); // a fine clip si chiude da sola
   ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, aggiornaTastiClip));
 }
+
+// =====================
+// NUTRIZIONE — report mensile creato da Claude Code (/analisi-nutrizione) e caricato
+// nel repo privato MEDIA_REPO, cartella nutrizione/. Si legge col token di Impostazioni.
+//   nutrizione/indice.json            → elenco report (il primo è il più recente) con to-do e medie
+//   nutrizione/<data>/report.html     → report completo, mostrato in un iframe isolato
+// =====================
+let _nutriIndice = null, _nutriCaricato = 0, _nutriSess = 0;
+let _nutriChiusa = (() => { try { return localStorage.getItem('nutri_card_chiusa') === '1'; } catch(e) { return false; } })();
+const _nEsc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const _nData = s => { const [y, m, d] = s.split('-'); return `${+d} ${['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'][+m - 1]}`; };
+
+async function nutriFile(path, comeJson) {
+  const token = localStorage.getItem('gh_token');
+  if (!token) throw new Error('token GitHub mancante (Impostazioni)');
+  let r;
+  try {
+    r = await fetch(`https://api.github.com/repos/${MEDIA_REPO}/contents/${path}`, {
+      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.raw+json' },
+      cache: 'no-store'
+    });
+  } catch(e) { throw new Error('connessione non disponibile'); }
+  if (!r.ok) throw new Error(r.status === 404 ? 'report non trovato (repo o permessi del token)'
+                           : r.status === 401 ? 'token GitHub non valido' : 'errore GitHub ' + r.status);
+  return comeJson ? r.json() : r.text();
+}
+
+async function caricaNutrizione() {
+  const box = document.getElementById('nutri-card');
+  if (!box || !localStorage.getItem('gh_token')) return;
+  if (!_nutriIndice) { try { _nutriIndice = JSON.parse(localStorage.getItem('nutri_indice') || 'null'); } catch(e) {} }
+  if (_nutriIndice) renderNutriCard();                       // subito l'ultima copia salvata
+  if (Date.now() - _nutriCaricato < 10 * 60 * 1000) return;  // poi aggiorna al massimo ogni 10 minuti
+  try {
+    const ind = await nutriFile('nutrizione/indice.json', true);
+    if (ind && ind.report && ind.report.length) {
+      _nutriIndice = ind;
+      _nutriCaricato = Date.now();
+      try { localStorage.setItem('nutri_indice', JSON.stringify(ind)); } catch(e) {}
+      renderNutriCard();
+    }
+  } catch(e) { /* offline o nessun report: resta la copia salvata (o niente) */ }
+}
+
+function renderNutriCard() {
+  const box = document.getElementById('nutri-card');
+  const r = _nutriIndice && _nutriIndice.report && _nutriIndice.report[0];
+  if (!box || !r) return;
+  const GR = [['meno', '↓', 'Meno'], ['piu', '↑', 'Più'], ['tieni', '✓', 'Tieni così'], ['fai', '📌', 'Da fare']];
+  const NOMI = { kcal: 'Kcal', proteine: 'Prot', carbo: 'Carbo', grassi: 'Grassi' };
+  const macro = ['kcal', 'proteine', 'carbo', 'grassi'].map(k => {
+    const v = r.medie[k], t = r.target[k], dev = Math.round(100 * (v / t - 1));
+    const ok = k === 'proteine' ? dev >= -10 : Math.abs(dev) <= 10;
+    return `<span class="${ok ? 'ok' : 'ko'}">${NOMI[k]} <b>${Math.round(v)}</b>/${Math.round(t)} · ${dev >= 0 ? '+' : ''}${dev}%</span>`;
+  }).join('');
+  const todo = r.todo || [];
+  box.innerHTML = `<div class="nutri-card">
+    <div class="nutri-head" onclick="toggleNutriCard()" title="${_nutriChiusa ? 'Mostra' : 'Nascondi'}">
+      <div class="nutri-title">🥗 Nutrizione</div>
+      <div class="nutri-periodo">fino al prossimo report · dati ${_nData(r.dal)} – ${_nData(r.al)}</div>
+      <div class="nutri-freccia">${_nutriChiusa ? '▾' : '▴'}</div>
+    </div>
+    ${_nutriChiusa ? '' : `
+      ${r.headline ? `<div class="nutri-headline">${_nEsc(r.headline)}</div>` : ''}
+      <div class="nutri-macro">${macro}</div>
+      <div class="nutri-grid">${GR.filter(([k]) => todo.some(t => t.tipo === k)).map(([k, ic, nome]) =>
+        `<div class="nutri-gr ${k}"><h4><i>${ic}</i>${nome}</h4><ul>${todo.filter(t => t.tipo === k).map(t =>
+          `<li><b>${_nEsc(t.cosa)}</b>${t.dettaglio ? ` <span>· ${_nEsc(t.dettaglio)}</span>` : ''}${t.esempio ? `<span class="es">Es.: ${_nEsc(t.esempio)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
+      <button class="btn nutri-btn" onclick="apriReportNutri()">📊 APRI REPORT COMPLETO</button>`}
+  </div>`;
+}
+
+function toggleNutriCard() {
+  _nutriChiusa = !_nutriChiusa;
+  try { localStorage.setItem('nutri_card_chiusa', _nutriChiusa ? '1' : '0'); } catch(e) {}
+  renderNutriCard();
+}
+
+async function apriReportNutri(path) {
+  if (!_nutriIndice || !_nutriIndice.report || !_nutriIndice.report.length) return;
+  const lista = _nutriIndice.report;
+  path = path || lista[0].report;
+  const ov = document.getElementById('nutri-overlay'), fr = document.getElementById('nutri-frame'), load = document.getElementById('nutri-loading');
+  document.getElementById('nutri-sel').innerHTML = lista.map(x =>
+    `<option value="${_nEsc(x.report)}"${x.report === path ? ' selected' : ''}>${_nData(x.dal)} – ${_nData(x.al)} ${x.al.slice(0, 4)}</option>`).join('');
+  ov.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  load.style.display = 'flex';
+  load.textContent = 'Carico il report…';
+  fr.removeAttribute('srcdoc');
+  const mia = ++_nutriSess;
+  try {
+    const html = await nutriFile(path, false);
+    if (mia !== _nutriSess) return; // chiuso o cambiato mentre caricava
+    fr.srcdoc = html.replace('<html lang="it">', '<html lang="it" data-theme="dark">');
+    load.style.display = 'none';
+  } catch(e) {
+    if (mia === _nutriSess) load.innerHTML = `⚠️ ${_nEsc(e.message)}<br><small style="color:#888">Tocca ✕ per chiudere</small>`;
+  }
+}
+
+function chiudiReportNutri() {
+  _nutriSess++;
+  document.getElementById('nutri-overlay').classList.remove('show');
+  document.getElementById('nutri-frame').removeAttribute('srcdoc');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('nutri-overlay').classList.contains('show')) chiudiReportNutri();
+});
 
 // AVVIO
 // =====================
