@@ -1329,6 +1329,14 @@
 .nutri-macro span b { color:var(--text); }
 .nutri-macro span.ok { border-color:rgba(76,175,80,.55); }
 .nutri-macro span.ko { border-color:rgba(255,107,107,.6); }
+.nutri-voti { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:8px; margin-bottom:12px; }
+.nutri-voto { --v:#888; background:color-mix(in srgb, var(--v) 12%, var(--bg2)); border:1px solid color-mix(in srgb, var(--v) 45%, var(--border)); border-radius:8px; padding:8px 10px; }
+.nutri-voto.ok { --v:#4CAF50; } .nutri-voto.medio { --v:#f5a623; } .nutri-voto.basso { --v:#ff6b6b; }
+.nutri-voto .n { font-family:'Barlow Condensed',sans-serif; font-size:26px; font-weight:700; line-height:1; color:var(--text); }
+.nutri-voto .n small { font-size:13px; color:var(--text3); font-weight:600; margin-left:2px; }
+.nutri-voto .l { font-size:11.5px; color:var(--text2); margin-top:3px; line-height:1.25; }
+.nutri-voto.tot .n { font-size:32px; color:var(--orange); }
+@media (max-width: 600px) { .nutri-voti { grid-template-columns:1fr 1fr; } }
 .nutri-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .nutri-gr { --g:#888; border-left:3px solid var(--g); background:color-mix(in srgb, var(--g) 11%, var(--bg2)); border-radius:8px; padding:8px 12px 4px; }
 .nutri-gr.meno { --g:#ff6b6b; }
@@ -8468,6 +8476,10 @@ function renderNutriCard() {
     return `<span class="${ok ? 'ok' : 'ko'}">${NOMI[k]} <b>${Math.round(v)}</b>/${Math.round(t)} · ${dev >= 0 ? '+' : ''}${dev}%</span>`;
   }).join('');
   const todo = r.todo || [];
+  const vt = r.voti;
+  const cls = x => x >= 75 ? 'ok' : x >= 50 ? 'medio' : 'basso';
+  const voto = (val, nome, extra) => `<div class="nutri-voto ${cls(val)}${extra || ''}"><div class="n">${Math.round(val)}<small>/100</small></div><div class="l">${nome}</div></div>`;
+  const voti = vt ? `<div class="nutri-voti">${voto(vt.complessivo, '🏅 Voto complessivo', ' tot')}${voto(vt.aderenza, 'Aderenza ai target')}${voto(vt.qualita, 'Qualità mediterranea')}${voto(vt.processati, 'Cibi poco processati')}</div>` : '';
   box.innerHTML = `<div class="nutri-card">
     <div class="nutri-head" onclick="toggleNutriCard()" title="${_nutriChiusa ? 'Mostra' : 'Nascondi'}">
       <div class="nutri-title">🥗 Nutrizione</div>
@@ -8476,6 +8488,7 @@ function renderNutriCard() {
     </div>
     ${_nutriChiusa ? '' : `
       ${r.headline ? `<div class="nutri-headline">${_nEsc(r.headline)}</div>` : ''}
+      ${voti}
       <div class="nutri-macro">${macro}</div>
       <div class="nutri-grid">${GR.filter(([k]) => todo.some(t => t.tipo === k)).map(([k, ic, nome]) =>
         `<div class="nutri-gr ${k}"><h4><i>${ic}</i>${nome}</h4><ul>${todo.filter(t => t.tipo === k).map(t =>
