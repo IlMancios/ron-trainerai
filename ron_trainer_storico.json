@@ -543,7 +543,7 @@
           "unita": "kg",
           "bodyweight": false,
           "tipo_riga": "standard",
-          "nota_riga": "Si può aumentare peso",
+          "nota_riga": null,
           "amrap_rep": 7,
           "data": "2026-12-05",
           "luogo": "TE - Casa",
@@ -28020,10 +28020,6 @@
     {
       "data": "2026-11-20",
       "kg": 82.7
-    },
-    {
-      "data": "2026-12-03",
-      "kg": 81.6
     }
   ]
 }
