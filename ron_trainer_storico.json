@@ -2,8 +2,8 @@
   "meta": {
     "generato_il": "2026-04-19T15:40:15.383532",
     "versione_parser": "8.0",
-    "totale_sessioni": 538,
-    "totale_righe_esercizio": 1531,
+    "totale_sessioni": 539,
+    "totale_righe_esercizio": 1534,
     "esercizi_canonici_attivi": 27,
     "esercizi_archivio": 19,
     "altezza_cm": 180,
@@ -505,6 +505,54 @@
     "pliometrico": 1
   },
   "sessioni": [
+    {
+      "file": "Training_2026-12-08_manuale.json",
+      "title": "Training 08/12/2026 TE - Casa",
+      "data": "2026-12-08",
+      "luogo": "TE - Casa",
+      "note_sessione": [],
+      "esercizi": [
+        {
+          "esercizio_id": "trazioni_dorsi",
+          "schema": "4x12",
+          "peso_kg": null,
+          "unita": "nessuna",
+          "bodyweight": true,
+          "tipo_riga": "standard",
+          "nota_riga": "Difficile",
+          "data": "2026-12-08",
+          "luogo": "TE - Casa",
+          "file_sorgente": "manuale"
+        },
+        {
+          "esercizio_id": "bicipiti_man_sed",
+          "schema": "5x5",
+          "peso_kg": 20.5,
+          "unita": "kg/mano",
+          "bodyweight": false,
+          "tipo_riga": "standard",
+          "nota_riga": null,
+          "amrap_rep": 6,
+          "data": "2026-12-08",
+          "luogo": "TE - Casa",
+          "file_sorgente": "manuale"
+        },
+        {
+          "esercizio_id": "croci_man",
+          "schema": "6x10",
+          "peso_kg": 8,
+          "unita": "kg/mano",
+          "bodyweight": false,
+          "tipo_riga": "standard",
+          "nota_riga": null,
+          "amrap_rep": 14,
+          "data": "2026-12-08",
+          "luogo": "TE - Casa",
+          "file_sorgente": "manuale"
+        }
+      ],
+      "righe_non_parsificate": []
+    },
     {
       "file": "Training_2026-12-07_manuale.json",
       "title": "Training 07/12/2026 AP - Palestra YUKI",
