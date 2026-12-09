@@ -2,8 +2,8 @@
   "meta": {
     "generato_il": "2026-04-19T15:40:15.383532",
     "versione_parser": "8.0",
-    "totale_sessioni": 539,
-    "totale_righe_esercizio": 1534,
+    "totale_sessioni": 540,
+    "totale_righe_esercizio": 1535,
     "esercizi_canonici_attivi": 27,
     "esercizi_archivio": 19,
     "altezza_cm": 180,
@@ -505,6 +505,29 @@
     "pliometrico": 1
   },
   "sessioni": [
+    {
+      "file": "Training_2026-12-09_manuale.json",
+      "title": "Training 09/12/2026 AN - Hotel dei Nani",
+      "data": "2026-12-09",
+      "luogo": "AN - Hotel dei Nani",
+      "note_sessione": [],
+      "esercizi": [
+        {
+          "esercizio_id": "corsa",
+          "schema": "0%",
+          "peso_kg": 6.44,
+          "unita": "min/km",
+          "bodyweight": false,
+          "tipo_riga": "standard",
+          "nota_riga": "4.4km",
+          "tempo_corsa": "28:20",
+          "data": "2026-12-09",
+          "luogo": "AN - Hotel dei Nani",
+          "file_sorgente": "manuale"
+        }
+      ],
+      "righe_non_parsificate": []
+    },
     {
       "file": "Training_2026-12-08_manuale.json",
       "title": "Training 08/12/2026 TE - Casa",
