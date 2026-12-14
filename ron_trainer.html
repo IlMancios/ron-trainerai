@@ -178,11 +178,11 @@
   }
   .tab.active { color: var(--orange); border-bottom-color: var(--orange); }
   .tab:hover:not(.active) { color: var(--text); }
-  /* Tab Train con un allenamento in corso: si accende e si spegne netto (sfondo arancione + scritta nera ↔ sfondo scuro + scritta arancione) */
-  .tab.train-attivo { color: var(--orange); border-bottom-color: var(--orange); animation: train-tab-blink 1.6s linear infinite; }
-  @keyframes train-tab-blink {
-    0%, 46%, 100% { background-color: #0a0a0a; color: #FF6B00; }
-    50%, 96%      { background-color: #FF6B00; color: #000; }
+  /* Tab Train con un allenamento in corso: "respiro" morbido — dallo sfondo della barra (trasparente) a un velo arancione e ritorno */
+  .tab.train-attivo { color: var(--orange); border-bottom-color: var(--orange); animation: train-tab-respiro 2.4s ease-in-out infinite; }
+  @keyframes train-tab-respiro {
+    0%, 100% { background-color: transparent;          color: #FF6B00; }
+    50%      { background-color: rgba(255,107,0,.30); color: #FFC898; }
   }
 
   /* AMRAP — tasto fiamma accanto a Serie × Rip (Train), stessa altezza dei campi (39px) */
@@ -4069,7 +4069,7 @@ function aggiornaFastTrainBtn() {
   btn.title = attiva ? 'Sessione in corso — finiscila o scartala' : 'Setup rapido: 5 core + 5 secondari, luogo abituale, oggi';
 }
 
-// Evidenzia (lampeggio pieno arancione/nero) il tab Train quando c'è un allenamento in corso
+// Evidenzia (respiro arancione morbido) il tab Train quando c'è un allenamento in corso
 function aggiornaTrainTabAttiva() {
   const tab = document.querySelector('.tab[data-tab="inserimento"]');
   if (tab) tab.classList.toggle('train-attivo', sessioneTrainAttiva());
@@ -5581,7 +5581,9 @@ function buildRigaHtml(rigaId, cardId, exId, precompila) {
   const amrapVal = amrapOn && precompila.amrap != null ? precompila.amrap : '';
 
   // Campo AMRAP accanto a Serie × Rip: tasto 🔥 (+ rip fatte nell'ultima serie quando è acceso)
-  const amrapField = `<div style="flex:0 0 auto">
+  // Lo stacco prima del Peso è un margine a destra dell'ultimo campo (AMRAP o Presa), non un blocco vuoto:
+  // se il Peso va a capo resta allineato a sinistra anche con AMRAP acceso
+  const amrapField = `<div style="flex:0 0 auto${haPresa(exId) ? '' : ';margin-right:10px'}">
     <div class="form-label">AMRAP</div>
     <div class="amrap-wrap${amrapOn ? ' on' : ''}">
       <button type="button" class="amrap-btn" onclick="toggleAmrap(this)" title="Ultima serie AMRAP (massimo delle ripetizioni)"><span class="amrap-flame">🔥</span></button>
@@ -5591,7 +5593,7 @@ function buildRigaHtml(rigaId, cardId, exId, precompila) {
   </div>`;
 
   // Presa (solo pulldown): 🤚 dorsi / ✊ polsi / 🤝 neutra — da Plan/bozza/modifica, altrimenti quella che manca da più tempo
-  const presaField = haPresa(exId) ? `<div style="flex:0 0 auto">
+  const presaField = haPresa(exId) ? `<div style="flex:0 0 auto;margin-right:10px">
     <div class="form-label">Presa</div>
     ${htmlSelettorePresa(precompila.presa || presaProposta(), 'aggiornaPreviewAllenamento()')}
   </div>` : '';
@@ -5724,7 +5726,6 @@ function buildRigaHtml(rigaId, cardId, exId, precompila) {
     <div style="flex:0 0 48px"><div class="form-label">${exId==='verticale'?'Sec':'Rip'}</div>
       <input type="number" class="ins-rep" placeholder="${exId==='verticale'?'10':'6'}" value="${precompila.rep||''}" min="1" max="${exId==='verticale'?9999:50}" oninput="aggiornaPreviewAllenamento()"></div>
     ${amrapField}${presaField}
-    <div style="flex:0 0 10px"></div>
     ${pesoField}${notaInline}${rimuoviStd}
   </div>`;
 }
